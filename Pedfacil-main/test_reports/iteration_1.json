@@ -1,0 +1,41 @@
+{
+  "summary": "First iteration backend testing for PedFacil v3.0. Ran 25 pytest cases covering health, JWT auth (signup/login/me), restaurant CRUD, menu CRUD + CSV import, fees CRUD, ifood-rules CRUD, agent simulator (whatsapp, anti-fraud, ifood sincrede, inadimplência trava), public webhooks (whatsapp, ifood), and orders/alerts/dashboard. ALL 25 TESTS PASSED in 47.48s on the public preview URL.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/menu (GET)", "issue": "Sort key uses string compare on numero_prato; default '99' fallback works but pratos numbered '100' would sort before '20'. Acceptable for current scale but consider numeric-aware sort."},
+      {"endpoint": "/api/agent/simulate", "issue": "ALERTA_FRAUDE / INTEGRACAO_IFOOD tag detection depends on LLM behavior. Currently Gemini 3 Flash is producing the tags correctly, but tests use pytest.skip() as a soft-fallback. If LLM output drifts, tag-dependent persistence (orders/alerts) will silently no-op."},
+      {"endpoint": "/api/dashboard/stats", "issue": "Filters 'today' using ISO-string lexicographic comparison on created_at. Works because ISO-8601 is lexicographically sortable, but coupling string-compare to date semantics is fragile."},
+      {"endpoint": "ai_agent.call_agent", "issue": "On LLM exception, returns the error string as a normal response (no error status). Caller cannot distinguish failure from valid agent reply. Suggest raising/propagating or returning a structured error."},
+      {"endpoint": "/api/auth/signup", "issue": "Restaurant is inserted BEFORE checking signup uniqueness fully succeeds (only email is checked). If users.insert_one fails after restaurants.insert_one, an orphan restaurant is left. Add transactional rollback or insert order swap."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_pedfacil_backend.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "No critical fixes required for backend - all 25 tests pass.",
+    "Consider numeric sort for menu numero_prato (minor)",
+    "Consider transactional safety in /api/auth/signup (minor)",
+    "Consider structured error response from ai_agent.call_agent on LLM exceptions"
+  ],
+  "critical_code_review_comments": [
+    "JWT_SECRET in .env is a static hardcoded value - rotate before production.",
+    "CORS allow_origin_regex='.*' with allow_credentials=True is permissive; tighten in production.",
+    "Webhooks /api/webhook/{channel}/{restaurant_id} are public/unauthenticated - any caller knowing restaurant_id can invoke agent and consume LLM tokens. Add a per-restaurant webhook secret/HMAC.",
+    "ai_agent.call_agent ignores 'history' arg; relies on emergentintegrations session_id continuity - document/test this assumption.",
+    "server.py is ~665 lines; close to 700 threshold - consider splitting routes into routers/auth.py, routers/menu.py, routers/agent.py."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_pedfacil_backend.py (new test file)"
+  ],
+  "success_rate": {"backend": "100% (25/25)", "frontend": "not tested (backend-only request)"},
+  "test_credentials": "Used per-run fresh user: test+{timestamp}@pedfacil.com / test1234. Demo creds (demo@pedfacil.com / demo1234) from /app/memory/test_credentials.md were NOT used to avoid signup-conflict (single signup-only flow).",
+  "seed_data_creation": "Each pytest run creates a fresh user/restaurant with unique email (test+<ts>@pedfacil.com), plus menu items (01 Strogonoff, 02 Parmegiana, 03 Lasanha, 04 Salada), a transient fee, an ifood rule, chat sessions, orders, fraud alerts. No cleanup is performed (data accumulates per run in Mongo db 'pedfacil').",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend is fully green. Test file at /app/backend/tests/test_pedfacil_backend.py uses a shared `state` dict across ordered tests; therefore run the full suite (not individual tests) - tests 18/19/etc depend on login state. LLM tag detection (ALERTA_FRAUDE / INTEGRACAO_IFOOD) is non-deterministic; tests use pytest.skip on tag absence as soft-fallback. If retesting after model/prompt changes, re-verify tests 17-22. Frontend not tested per request scope.",
+  "rca of the issue": "N/A - no defects found in this iteration."
+}

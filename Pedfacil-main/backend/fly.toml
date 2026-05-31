@@ -1,0 +1,36 @@
+# fly.toml — PedFacil backend on Fly.io
+# Run `fly launch` from /backend OR set this as the working dir.
+# After launch, set secrets:
+#   fly secrets set MONGO_URL="..." DB_NAME="pedfacil" JWT_SECRET="..." \
+#       EMERGENT_LLM_KEY="..." EMERGENT_AUTH_SESSION_URL="https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data" \
+#       CORS_ORIGINS="https://your-frontend.vercel.app"
+
+app = "pedfacil-api"
+primary_region = "gru"   # São Paulo (mais próximo do Brasil); use "iad" se quiser US-East
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8001"
+  JWT_ALG = "HS256"
+
+[http_service]
+  internal_port = 8001
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512

@@ -1,0 +1,98 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_and_earthy",
+  "domain": "b2b_food_tech_saas",
+  "brand_name": "Strogos House",
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "body": "Manrope",
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "h4": "text-lg sm:text-xl",
+      "body": "text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase"
+    }
+  },
+  "colors": {
+    "background": "#F9F8F6",
+    "surface": "#FFFFFF",
+    "border": "#E5E2DC",
+    "primary": "#E05A3D",
+    "primary_hover": "#C8492C",
+    "secondary": "#4A6B53",
+    "text_main": "#1A1A1A",
+    "text_muted": "#6E6C68",
+    "alert_error": "#C0392B",
+    "alert_success": "#4A6B53",
+    "alert_warning": "#E67E22"
+  },
+  "layout_and_spacing": {
+    "marketing_pages": "Bento Grid (Tetris Mode) with generous spacing (p-12 to p-24), grid-cols-1 md:grid-cols-12, wide gaps (gap-8)",
+    "dashboard": "Control Room Grid for density, grid-cols-1 lg:grid-cols-4, tight gaps (gap-4 or gap-6), full height children",
+    "corners": "rounded-xl for cards, rounded-2xl for main containers to match organic feel",
+    "shadows": "shadow-[0_4px_24px_rgba(26,26,26,0.04)] for cards, soft ambient shadows",
+    "alignment": "Left-aligned for dense data and forms, optical alignment for buttons with icons"
+  },
+  "components_strategy": {
+    "buttons": "Flat design with solid primary background (#E05A3D), text-white, clear hover states, rounded-full or rounded-xl.",
+    "cards": "Cardless or flat 1px border (#E5E2DC) styling with solid white backgrounds to maintain organic, non-clinical feel.",
+    "chat_simulator": "Floating UI with Glassmorphism (backdrop-blur-xl, bg-white/70, border-white/40). Clean chat bubbles (Terracotta for bot, Stone Grey for user).",
+    "tables_and_lists": "Shadcn based tables with hover effects on rows (bg-[#F9F8F6]), dense data mapping for orders.",
+    "inputs": "Shadcn inputs, background pure white, ring-primary on focus, subtle border.",
+    "navigation": "Sticky top nav with crystal glassmorphism effect."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure minimum 4.5:1 ratio. Terracotta on white is accessible. Use charcoal (#1A1A1A) for readability.",
+    "testing": "All interactive elements MUST include data-testid (e.g., data-testid='chat-submit-btn', data-testid='login-form-submit-button').",
+    "motion": "Use prefers-reduced-motion media query. Smooth transitions (0.2s ease) on hover/focus."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/faf1be5c-d9d4-49f2-881c-b458706a1d94/images/b65d66edb38ff5f18fc2d507390dfb2f8f7ca48562cfe414e6b85603b2146cf3.png",
+        "description": "Hero section: High-end restaurant kitchen with modern tech tablet displaying analytics.",
+        "placement": "Landing page hero section"
+      },
+      {
+        "category": "feature_chat_simulator",
+        "url": "https://static.prod-images.emergentagent.com/jobs/faf1be5c-d9d4-49f2-881c-b458706a1d94/images/8c62df88a374fd9ad536d4d2433c63c7114d05ce3e93b2b3b3ffbe89be4e9ead.png",
+        "description": "3D AI chatbot representation over food to illustrate the chat simulator.",
+        "placement": "Features section or Chat Simulator teaser"
+      },
+      {
+        "category": "sponsors_and_integrations",
+        "url": "https://static.prod-images.emergentagent.com/jobs/faf1be5c-d9d4-49f2-881c-b458706a1d94/images/a481ea9825c19e92aa18eecda3edd711ddc81ac1367889e6b0a869e95d07d36b.png",
+        "description": "Set of abstract professional sponsor logos for the social proof section.",
+        "placement": "Landing page 'trusted by' logo band"
+      },
+      {
+        "category": "dashboard_ambiance",
+        "url": "https://images.pexels.com/photos/12935057/pexels-photo-12935057.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Chef using tablet to manage kitchen orders.",
+        "placement": "Login/Signup split screen or Dashboard empty state"
+      },
+      {
+        "category": "interior_vibe",
+        "url": "https://images.unsplash.com/photo-1667388968964-4aa652df0a9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjByZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzc5NzMwMzQxfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern restaurant interior.",
+        "placement": "Pricing or About section background"
+      }
+    ],
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone or Regular weight, earthy colors matching the UI.",
+      "installation": "yarn add @phosphor-icons/react"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Prioritize HTML/Tailwind over generic Shadcn components for the Landing Page to create unique, overlapping Bento grid layouts.",
+    "Use Shadcn heavily for the Dashboard but strip thick shadows. Use 1px borders (#E5E2DC) and flat backgrounds.",
+    "Implement the Chat Simulator with a dedicated conversational canvas using 'Glassmorphism' (backdrop-blur, border-white/40). It should feel like a premium floating widget.",
+    "Apply 'data-testid' to ALL interactive elements (menus, tables, chat buttons, inputs) to ensure testability.",
+    "DO NOT use Inter or Space Grotesk. Use Cabinet Grotesk for headings and Manrope for body text.",
+    "For the multi-tenant routing, ensure clear navigational breadcrumbs and a sidebar with Phosphor icons."
+  ]
+}
